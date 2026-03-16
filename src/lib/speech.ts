@@ -39,7 +39,10 @@ function playNext() {
 
   isSpeaking = true;
 
-  const [lang, gender] = next.lang.split("|") as [string, string];
+  const [lang, rawGender] = next.lang.split("|");
+  const isVoiceGender = (value: string): value is VoiceGender =>
+    value === "default" || value === "female" || value === "male";
+  const gender = isVoiceGender(rawGender) ? rawGender : "default";
 
   const utterance = new SpeechSynthesisUtterance(next.text);
   utterance.rate = 0.85;
@@ -49,9 +52,9 @@ function playNext() {
 
   getVoices().then((voices) => {
     const preferred =
-      voices.find((v) => v.lang.toLowerCase().startsWith(lang.toLowerCase()) && voiceMatchesGender(v, gender as any)) ||
-      voices.find((v) => v.lang.toLowerCase().startsWith("en") && voiceMatchesGender(v, gender as any)) ||
-      voices.find((v) => voiceMatchesGender(v, gender as any)) ||
+      voices.find((v) => v.lang.toLowerCase().startsWith(lang.toLowerCase()) && voiceMatchesGender(v, gender)) ||
+      voices.find((v) => v.lang.toLowerCase().startsWith("en") && voiceMatchesGender(v, gender)) ||
+      voices.find((v) => voiceMatchesGender(v, gender)) ||
       voices[0];
 
     if (preferred) {
@@ -112,23 +115,29 @@ export function startListening(
   onError?: (error: string) => void,
   lang: string = "en-IN",
 ): (() => void) | null {
-  const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-  if (!SpeechRecognition) {
+  type SpeechRecognitionConstructor = new () => SpeechRecognition;
+  const { SpeechRecognition, webkitSpeechRecognition } = window as unknown as {
+    SpeechRecognition?: SpeechRecognitionConstructor;
+    webkitSpeechRecognition?: SpeechRecognitionConstructor;
+  };
+
+  const RecognitionConstructor = SpeechRecognition || webkitSpeechRecognition;
+  if (!RecognitionConstructor) {
     onError?.('Speech recognition is not supported in this browser');
     return null;
   }
 
-  const recognition = new SpeechRecognition();
+  const recognition = new RecognitionConstructor();
   recognition.continuous = false;
   recognition.interimResults = false;
   recognition.lang = lang;
 
-  recognition.onresult = (event: any) => {
+  recognition.onresult = (event: SpeechRecognitionEvent) => {
     const text = event.results[0][0].transcript;
     onResult(text);
   };
 
-  recognition.onerror = (event: any) => {
+  recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
     onError?.(event.error);
   };
 

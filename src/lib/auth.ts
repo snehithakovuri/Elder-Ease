@@ -20,7 +20,7 @@ type StoredUser = AuthUser & {
 };
 
 // In-memory store; cleared on refresh.
-let usersStore: StoredUser[] = [];
+const usersStore: StoredUser[] = [];
 let currentSession: AuthUser | null = null;
 
 export function getCurrentUser(): AuthUser | null {

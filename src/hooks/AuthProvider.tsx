@@ -1,16 +1,8 @@
 import * as React from "react";
+
 import type { AuthUser, SignInData, SignUpData } from "@/lib/auth";
 import { getCurrentUser, signIn as signInImpl, signOut as signOutImpl, signUp as signUpImpl } from "@/lib/auth";
-
-type AuthContextValue = {
-  user: AuthUser | null;
-  loading: boolean;
-  signIn: (data: SignInData) => Promise<AuthUser>;
-  signUp: (data: SignUpData) => Promise<AuthUser>;
-  signOut: () => void;
-};
-
-const AuthContext = React.createContext<AuthContextValue | undefined>(undefined);
+import { AuthContext } from "@/hooks/auth-context";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = React.useState<AuthUser | null>(() => getCurrentUser());
@@ -49,12 +41,4 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
-
-export function useAuth() {
-  const context = React.useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used within an AuthProvider");
-  }
-  return context;
 }

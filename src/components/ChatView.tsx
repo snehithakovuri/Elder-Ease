@@ -27,10 +27,13 @@ export default function ChatView() {
   const isAiAvailable = hasOpenAiKey || hasChatApi;
 
   useEffect(() => {
+    // Depend on messages.length so we scroll when new messages arrive.
+    const _ = messages.length;
+
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages, isTyping]);
+  }, [messages.length, isTyping]);
 
   useEffect(() => {
     const memory = getMemory();
@@ -68,7 +71,7 @@ export default function ChatView() {
     };
 
     init();
-  }, [language]);
+  }, [language, messages.length]);
 
   const generateResponse = (userMessage: string): string => {
     const memory = getMemory();
@@ -215,7 +218,6 @@ export default function ChatView() {
         () => setIsListening(false),
         (error) => {
           setIsListening(false);
-          // eslint-disable-next-line no-console
           console.warn("Speech recognition error:", error);
         },
         speechLangForCode[language] ?? "en-IN",
