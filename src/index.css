@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 33% 97%;
+    --foreground: 25 30% 15%;
+
+    --card: 36 30% 95%;
+    --card-foreground: 25 30% 15%;
+
+    --popover: 36 33% 97%;
+    --popover-foreground: 25 30% 15%;
+
+    --primary: 30 80% 52%;
+    --primary-foreground: 36 33% 97%;
+
+    --secondary: 36 40% 90%;
+    --secondary-foreground: 25 30% 25%;
+
+    --muted: 36 20% 92%;
+    --muted-foreground: 25 15% 50%;
+
+    --accent: 16 70% 58%;
+    --accent-foreground: 36 33% 97%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 25% 85%;
+    --input: 30 25% 85%;
+    --ring: 30 80% 52%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 30 30% 94%;
+    --sidebar-foreground: 25 30% 20%;
+    --sidebar-primary: 30 80% 52%;
+    --sidebar-primary-foreground: 36 33% 97%;
+    --sidebar-accent: 36 40% 90%;
+    --sidebar-accent-foreground: 25 30% 20%;
+    --sidebar-border: 30 25% 85%;
+    --sidebar-ring: 30 80% 52%;
+
+    /* Custom ElderEase tokens */
+    --warm-glow: 38 90% 62%;
+    --saffron: 30 85% 55%;
+    --cream: 40 40% 96%;
+    --earth: 25 35% 30%;
+    --sage: 140 20% 60%;
+    --devotional: 350 60% 55%;
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Nunito', sans-serif;
+
+    --shadow-warm: 0 4px 20px -4px hsl(30 80% 52% / 0.15);
+    --shadow-soft: 0 2px 12px -2px hsl(25 30% 15% / 0.08);
+    --shadow-glow: 0 0 30px -5px hsl(38 90% 62% / 0.3);
+  }
+
+  .dark {
+    --background: 25 20% 10%;
+    --foreground: 36 30% 92%;
+    --card: 25 20% 14%;
+    --card-foreground: 36 30% 92%;
+    --popover: 25 20% 14%;
+    --popover-foreground: 36 30% 92%;
+    --primary: 30 80% 55%;
+    --primary-foreground: 25 20% 10%;
+    --secondary: 25 20% 18%;
+    --secondary-foreground: 36 30% 88%;
+    --muted: 25 15% 20%;
+    --muted-foreground: 36 15% 60%;
+    --accent: 16 65% 55%;
+    --accent-foreground: 25 20% 10%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 25 15% 22%;
+    --input: 25 15% 22%;
+    --ring: 30 80% 55%;
+    --sidebar-background: 25 20% 12%;
+    --sidebar-foreground: 36 30% 88%;
+    --sidebar-primary: 30 80% 55%;
+    --sidebar-primary-foreground: 25 20% 10%;
+    --sidebar-accent: 25 15% 18%;
+    --sidebar-accent-foreground: 36 30% 88%;
+    --sidebar-border: 25 15% 22%;
+    --sidebar-ring: 30 80% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .elder-shadow-warm {
+    box-shadow: var(--shadow-warm);
+  }
+  .elder-shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  .elder-shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .elder-gradient-warm {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--warm-glow)));
+  }
+  .elder-gradient-soft {
+    background: linear-gradient(180deg, hsl(var(--cream)), hsl(var(--background)));
+  }
+}
